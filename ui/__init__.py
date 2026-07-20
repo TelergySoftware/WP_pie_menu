@@ -1,4 +1,4 @@
-import menus
+from . import menus
 
 def register():
     menus.register()
