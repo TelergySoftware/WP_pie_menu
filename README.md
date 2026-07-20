@@ -10,34 +10,18 @@ Just like any addon, you can install it by going to the **Addons** tab in the **
 
 After installing the addon, you can use it by pressing the **D** key on your keyboard. It will open a pie menu with the following options:
 
-- **Draw**: This will set the current brush to Draw.
-- **Add**: This will set the current brush to Add.
-- **Subtract**: This will set the current brush to Subtract.
-- **Multiply**: This will set the current brush to Multiply.
-- **Lighten**: This will set the current brush to Lighten.
-- **Darken**: This will set the current brush to Darken.
+- **Paint**: This will set the current brush to Paint.
 - **Blur**: This will set the current brush to Blur.
 - **Average**: This will set the current brush to Average.
+- **Smear**: This will set the current brush to Smear.
+- **Gradient**: This will set the current brush to a gradient tool.
 
-To access brush settings, you can use the **SHIFT + D** key combination. It will open a pie menu with the following options:
-
-- **Weight**: This will set the weight value.
-- **Strength**: This will set the strength value.
-- **Accumulate**: This will toggle the accumulate option.
-- **Front Face**: This will toggle the front face option.
-
-The quick options Piemenu can be accessed by pressing the **X** key on your keyboard. It will open a pie menu with the following options:
+The Extras Piemenu can be accessed by pressing the **X** key on your keyboard. It will open a pie menu with the following options:
 
 - **Bone Visibility**: This will toggle the bones visibility. **Note:** Remember to make the bones visible again after using this option.
-- **Auto Normalize**: This will toggle the auto normalize option.
-- **Multi Paint**: This will toggle the multi paint option.
-- **Mirror Vertex Groups**: This will toggle the mirror vertex groups option.
-- **Mirror X**: This will toggle the mirror X option. **Note:** Only mirror X is available for now.
-- **Mirror Topology**: This will toggle the mirror topology option.
+- **Clean All**: This will run the clean operator in all pose bones and after that run a normalize all without locking the selected bone.
 
 The shortcuts can be changed in the keymap preferences under the 3D View tab.
-
-In the WPM 3D View Panel, you can now change the order of the brushes in the pie menu and also remove them. You can also add brushes and change the current selected brush on the list by changing the brush shown in the Brush option right bellow the panel.
 
 ## Future plans
 
