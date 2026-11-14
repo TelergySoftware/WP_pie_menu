@@ -15,15 +15,24 @@ class TGR_MT_WP_PieMenu(bpy.types.Menu):
         pie = layout.menu_pie()
 
         wp_brushes = [brush for brush in bpy.data.brushes if brush.use_paint_weight]
-        if len(wp_brushes) < 4:
-            pie.operator("tgr.load_wp_brushes", text="Load Brushes", icon="FILE_REFRESH")
-            return
 
         brush_icons = {}
         for brush in wp_brushes:
-            brush_icons[brush.name] = brush.preview.icon_id
+            try:
+                brush_icons[brush.name] = brush.preview.icon_id
+            except AttributeError:
+                pass
 
-        pie.operator("tgr.activate_brush", text="Paint", icon_value=brush_icons['Paint']).brush = 'Paint'
+        if len(brush_icons) < 5:
+            pie.operator("tgr.load_wp_brushes", text="Load Brushes", icon="FILE_REFRESH")
+            return
+        
+        try:
+            pie.operator("tgr.activate_brush", text="Paint", icon_value=brush_icons['Paint']).brush = 'Paint'
+        except KeyError:
+            pie.operator("tgr.activate_brush", text="Add Weight", icon_value=brush_icons['Add Weight']).brush = 'Add Weight'
+        if "Set Weight" in brush_icons:
+            pie.operator("tgr.activate_brush", text="Set Weight", icon_value=brush_icons['Set Weight']).brush = 'Set Weight'
         pie.operator("tgr.activate_brush", text="Blur", icon_value=brush_icons['Blur']).brush = 'Blur'
         pie.operator("tgr.activate_brush", text="Average", icon_value=brush_icons['Average']).brush = 'Average'
         pie.operator("tgr.activate_brush", text="Smear", icon_value=brush_icons['Smear']).brush = 'Smear'
@@ -43,13 +52,14 @@ class TGR_MT_WP_Extras_PieMenu(bpy.types.Menu):
         layout = self.layout
         pie = layout.menu_pie()
 
-        pie.separator()
-        pie.separator()
+        pie.operator("object.vertex_group_clean", text="Clean", icon="BRUSH_DATA")
+        pie.operator("object.vertex_group_normalize_all", text="Normalize All", icon="MOD_VERTEX_WEIGHT")
+        # South
         pie.operator("tgr.wp_clean_up", text="Clean All", icon="BRUSH_DATA")
         # North
         icon = "HIDE_OFF" if context.space_data.overlay.show_bones else "HIDE_ON"
         pie.prop(context.space_data.overlay, "show_bones", icon=icon)
         pie.separator()
         pie.separator()
-        pie.separator()
+        pie.operator("object.vertex_group_smooth", text="Smooth", icon="SMOOTHCURVE")
         pie.separator()
